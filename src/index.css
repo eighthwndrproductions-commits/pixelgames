@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1a1a2e;
+  --color-ink-light: #4a4a6a;
+  --color-ink-faint: #8888a4;
+  --color-paper: #faf9f7;
+  --color-paper-warm: #f5f3ef;
+  --color-stroke: #e8e6e1;
+  --color-accent: #6c5ce7;
+  --color-accent-soft: #a29bfe;
+  --color-warm: #e17055;
+  --color-warm-soft: #fab1a0;
+  --color-good: #00b894;
+  --color-good-soft: #55efc4;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .canvas-container {
+    touch-action: none;
+    -ms-touch-action: none;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes countdown-pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out both;
+  }
+
+  .animate-countdown {
+    animation: countdown-pop 0.5s ease-out;
+  }
+}
